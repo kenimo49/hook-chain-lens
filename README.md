@@ -10,6 +10,8 @@
 > [compact-ops](https://github.com/kenimo49/compact-ops) (compact 前後の状態保存) /
 > [claude-shift](https://github.com/kenimo49/claude-shift) (複数アカウント切替+使用量計測)
 
+![hook-chain-lens hero](./docs/assets/hero.png)
+
 Claude Code の hook 群 (user / project / local / plugin) を全部読んで、**今この cwd で実際にどう発火するか**を出す読み取り専用の CLI。
 
 ## 何を解いているか

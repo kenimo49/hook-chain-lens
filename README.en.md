@@ -8,6 +8,8 @@
 
 > Part of the **[kenimoto Claude Code Kit](https://github.com/kenimo49#kenimoto-claude-code-kit)** — long-session survival tools for Claude Code. Siblings: [compact-ops](https://github.com/kenimo49/compact-ops) (state preservation across compaction) / [claude-shift](https://github.com/kenimo49/claude-shift) (multi-account switch + usage observer).
 
+![hook-chain-lens hero](./docs/assets/hero.png)
+
 A read-only CLI that reads every Claude Code hook scope (user / project / local / plugin) and prints **what will actually fire in this cwd, in what order, from where**.
 
 ## What it solves
