@@ -6,8 +6,6 @@
 [![GitHub Sponsors](https://img.shields.io/github/sponsors/kenimo49?logo=githubsponsors&label=Sponsor)](https://github.com/sponsors/kenimo49)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-tip-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/kenimo49)
 
-> Part of the **[kenimoto Claude Code Kit](https://github.com/kenimo49#kenimoto-claude-code-kit)** — long-session survival tools for Claude Code. Siblings: [compact-ops](https://github.com/kenimo49/compact-ops) (state preservation across compaction) / [claude-shift](https://github.com/kenimo49/claude-shift) (multi-account switch + usage observer).
-
 ![hook-chain-lens hero](./docs/assets/hero.png)
 
 A read-only CLI that reads every Claude Code hook scope (user / project / local / plugin) and prints **what will actually fire in this cwd, in what order, from where**.
@@ -139,6 +137,10 @@ Installed-but-disabled plugins are skipped (matches Claude Code's runtime behavi
 
 - v0.2: Managed scope, `failures` (aggregate fail-open swallowed errors)
 - v0.3: `dry-run` (matcher simulation against sample tool calls), `--watch`
+
+## Related
+
+Part of a small set of tools for keeping long Claude Code sessions coherent. Siblings: [compact-ops](https://github.com/kenimo49/compact-ops) (state preservation across compaction) and [claude-shift](https://github.com/kenimo49/claude-shift) (multi-account switch + usage observer), all grouped under [kenimoto Claude Code Kit](https://github.com/kenimo49#kenimoto-claude-code-kit).
 
 ## License
 
