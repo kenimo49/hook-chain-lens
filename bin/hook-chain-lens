@@ -1,0 +1,121 @@
+#!/usr/bin/env bash
+# hook-chain-lens — inspect Claude Code's merged hook chain
+#
+# Read-only diagnostic CLI. Does not modify any settings.
+#
+# Usage:
+#   hook-chain-lens list [--event EVENT] [--cwd DIR] [--json]
+#   hook-chain-lens doctor [--cwd DIR]
+#   hook-chain-lens events
+#   hook-chain-lens --version | --help
+
+set -euo pipefail
+
+HCL_VERSION="0.1.0"
+
+# Resolve real path even if invoked via symlink
+_hcl_self="$(readlink -f "${BASH_SOURCE[0]}" 2>/dev/null || \
+    python3 -c 'import os, sys; print(os.path.realpath(sys.argv[1]))' "${BASH_SOURCE[0]}")"
+HCL_ROOT="$(cd "$(dirname "$_hcl_self")/.." && pwd)"
+
+# shellcheck source=../lib/color.sh
+source "$HCL_ROOT/lib/color.sh"
+# shellcheck source=../lib/events.sh
+source "$HCL_ROOT/lib/events.sh"
+# shellcheck source=../lib/discover.sh
+source "$HCL_ROOT/lib/discover.sh"
+# shellcheck source=../lib/list.sh
+source "$HCL_ROOT/lib/list.sh"
+# shellcheck source=../lib/doctor.sh
+source "$HCL_ROOT/lib/doctor.sh"
+
+hcl_usage() {
+    cat <<'EOF'
+hook-chain-lens — inspect Claude Code's merged hook chain (read-only)
+
+Usage:
+  hook-chain-lens list [--event EVENT] [--cwd DIR] [--json]
+    Show hooks that will fire in the current environment, grouped by event,
+    annotated with their source scope (user, project, local, plugin).
+
+  hook-chain-lens doctor [--cwd DIR]
+    Diagnose common issues: missing command files, dead matchers, empty
+    matchers on matcher-supporting events, duplicate handlers, extreme
+    timeouts, unknown event names.
+
+  hook-chain-lens events
+    List all Claude Code hook events, grouped by matcher support.
+
+  hook-chain-lens --version
+  hook-chain-lens --help
+
+Notes:
+  - Only reads: ~/.claude/settings.json, <cwd>/.claude/settings.json,
+    <cwd>/.claude/settings.local.json, and enabled plugin hooks.json files.
+  - "Enabled" means listed in installed_plugins.json AND enabledPlugins in
+    settings.json is true.
+  - Managed (Enterprise) scope is not read in this version.
+EOF
+}
+
+hcl_check_deps() {
+    local missing=()
+    command -v jq >/dev/null 2>&1 || missing+=("jq")
+    if [ "${#missing[@]}" -gt 0 ]; then
+        printf 'error: missing required tool(s): %s\n' "${missing[*]}" >&2
+        printf 'install with your package manager (e.g. `apt install jq` or `brew install jq`).\n' >&2
+        exit 2
+    fi
+}
+
+hcl_cmd_list() {
+    local event="" cwd="$PWD" fmt="text"
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            --event) event="$2"; shift 2 ;;
+            --cwd)   cwd="$2"; shift 2 ;;
+            --json)  fmt="json"; shift ;;
+            -h|--help) hcl_usage; return 0 ;;
+            *) printf 'unknown flag for list: %s\n' "$1" >&2; return 2 ;;
+        esac
+    done
+    hcl_list_render "$cwd" "$event" "$fmt"
+}
+
+hcl_cmd_doctor() {
+    local cwd="$PWD"
+    while [ $# -gt 0 ]; do
+        case "$1" in
+            --cwd) cwd="$2"; shift 2 ;;
+            -h|--help) hcl_usage; return 0 ;;
+            *) printf 'unknown flag for doctor: %s\n' "$1" >&2; return 2 ;;
+        esac
+    done
+    hcl_doctor_run "$cwd"
+}
+
+hcl_cmd_events() {
+    printf '%sMatcher-supporting events (support the `matcher` field):%s\n' \
+        "$HCL_BOLD" "$HCL_RESET"
+    printf '  %s\n' "${HCL_MATCHER_EVENTS[@]}"
+    printf '\n%sMatcher-less events (matcher field is ignored):%s\n' \
+        "$HCL_BOLD" "$HCL_RESET"
+    printf '  %s\n' "${HCL_NO_MATCHER_EVENTS[@]}"
+}
+
+main() {
+    hcl_check_deps
+    [ $# -eq 0 ] && { hcl_usage; exit 0; }
+
+    local cmd="$1"; shift
+    case "$cmd" in
+        list)       hcl_cmd_list "$@" ;;
+        doctor)     hcl_cmd_doctor "$@" ;;
+        events)     hcl_cmd_events "$@" ;;
+        --version|-v) printf 'hook-chain-lens %s\n' "$HCL_VERSION" ;;
+        -h|--help|help) hcl_usage ;;
+        *) printf 'unknown command: %s\n\n' "$cmd" >&2; hcl_usage; exit 2 ;;
+    esac
+}
+
+main "$@"

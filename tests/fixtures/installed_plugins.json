@@ -1,0 +1,26 @@
+{
+  "version": 2,
+  "plugins": {
+    "goodplugin@fakemarket": [
+      {
+        "scope": "user",
+        "installPath": "FIXTURE_ROOT/plugins/goodplugin",
+        "version": "1.0.0"
+      }
+    ],
+    "buggyplugin@fakemarket": [
+      {
+        "scope": "user",
+        "installPath": "FIXTURE_ROOT/plugins/buggyplugin",
+        "version": "1.0.0"
+      }
+    ],
+    "disabledplugin@fakemarket": [
+      {
+        "scope": "user",
+        "installPath": "FIXTURE_ROOT/plugins/disabledplugin",
+        "version": "1.0.0"
+      }
+    ]
+  }
+}

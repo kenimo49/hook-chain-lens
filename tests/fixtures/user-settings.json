@@ -1,0 +1,41 @@
+{
+  "enabledPlugins": {
+    "goodplugin@fakemarket": true,
+    "buggyplugin@fakemarket": true
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /tmp/hcl-fixture-hello.sh",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "matcher": "dead-matcher-here",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /tmp/hcl-fixture-hello.sh"
+          }
+        ]
+      }
+    ],
+    "TypoEvent": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /tmp/nope.sh"
+          }
+        ]
+      }
+    ]
+  }
+}
