@@ -6,10 +6,6 @@
 [![GitHub Sponsors](https://img.shields.io/github/sponsors/kenimo49?logo=githubsponsors&label=Sponsor)](https://github.com/sponsors/kenimo49)
 [![Ko-fi](https://img.shields.io/badge/Ko--fi-tip-FF5E5B?logo=kofi&logoColor=white)](https://ko-fi.com/kenimo49)
 
-> **[kenimoto Claude Code Kit](https://github.com/kenimo49#kenimoto-claude-code-kit)** の一員。長時間セッション運用を支える兄弟ツール:
-> [compact-ops](https://github.com/kenimo49/compact-ops) (compact 前後の状態保存) /
-> [claude-shift](https://github.com/kenimo49/claude-shift) (複数アカウント切替+使用量計測)
-
 ![hook-chain-lens hero](./docs/assets/hero.png)
 
 Claude Code の hook 群 (user / project / local / plugin) を全部読んで、**今この cwd で実際にどう発火するか**を出す読み取り専用の CLI。
@@ -141,6 +137,10 @@ install 済みだが disable されている plugin は除外される (Claude C
 
 - v0.2: Managed scope 対応、`failures` (fail-open で消えた失敗の集計)
 - v0.3: `dry-run` (matcher 適用シミュレーション)、`--watch` (ファイル変更検知で自動再表示)
+
+## 関連
+
+Claude Code の長時間セッション運用向けに作った小さいツール群のひとつ。姉妹に [compact-ops](https://github.com/kenimo49/compact-ops) (compact 前後の状態保存) と [claude-shift](https://github.com/kenimo49/claude-shift) (複数アカウント切替+使用量計測)、まとめ先は [kenimoto Claude Code Kit](https://github.com/kenimo49#kenimoto-claude-code-kit)。
 
 ## License
 
