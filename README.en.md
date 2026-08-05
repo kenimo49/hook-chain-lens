@@ -32,12 +32,33 @@ Once you have 3-4 plugins installed and a few of your own hooks, these become ha
 
 ## Install
 
+### A. As a standalone CLI
+
 ```bash
 git clone https://github.com/kenimo49/hook-chain-lens.git
 ln -s "$(pwd)/hook-chain-lens/bin/hook-chain-lens" ~/.local/bin/hook-chain-lens
 ```
 
-Requires `bash 4+`, `jq`, `coreutils`. Linux and macOS.
+### B. As a Claude Code plugin
+
+If you want `/hook-chain-lens:list`, `/hook-chain-lens:doctor`, `/hook-chain-lens:events` available inside a Claude Code session, install via the bundled local marketplace:
+
+```bash
+git clone https://github.com/kenimo49/hook-chain-lens.git
+```
+
+Then, inside Claude Code:
+
+```
+/plugin marketplace add /absolute/path/to/hook-chain-lens
+/plugin install hook-chain-lens@hook-chain-lens-local
+```
+
+The plugin invokes the bundled `bin/hook-chain-lens` via `${CLAUDE_PLUGIN_ROOT}/bin/hook-chain-lens` — no extra symlink or `PATH` setup is needed.
+
+### Requirements
+
+`bash 4+`, `jq`, `coreutils`. Linux and macOS.
 
 ## Usage
 
@@ -111,7 +132,7 @@ Matcher-less events (matcher field is ignored):
 - **Never writes**: pure read-only, does not modify any settings.
 - **Does not execute hooks**: static analysis only, not a dry-run runtime.
 - **Does not aggregate failure logs**: fail-open swallowed failures land in plugin-specific log paths that cannot be standardized. Deferred to v0.2+.
-- **Not itself a plugin**: a plain CLI, no runtime footprint.
+- **Does not modify plugin state**: the plugin form is a thin slash-command wrapper around the same read-only CLI. It never installs, enables, or edits other plugins.
 
 ## Scope precedence
 

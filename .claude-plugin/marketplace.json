@@ -1,0 +1,21 @@
+{
+  "name": "hook-chain-lens-local",
+  "owner": {
+    "name": "ken imoto"
+  },
+  "metadata": {
+    "description": "Local marketplace for the hook-chain-lens plugin.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "hook-chain-lens",
+      "description": "Read-only inspector for Claude Code's merged hook chain (user/project/local/plugin).",
+      "version": "0.1.0",
+      "author": {
+        "name": "ken imoto"
+      },
+      "source": "./"
+    }
+  ]
+}
