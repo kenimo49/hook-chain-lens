@@ -1,5 +1,6 @@
 ---
 description: List all Claude Code hook event names supported by hook-chain-lens, grouped by whether they accept a matcher field.
+allowed-tools: Bash
 ---
 
 Show every hook event name the tool recognizes, split into matcher-supporting and matcher-less groups.

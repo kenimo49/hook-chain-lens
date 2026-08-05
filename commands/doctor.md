@@ -1,6 +1,7 @@
 ---
 description: Run 8 diagnostic rules against the merged Claude Code hook chain to catch common misconfigurations (missing command files, dead matchers, extreme timeouts, unknown events, etc.).
 argument-hint: "[--cwd DIR]"
+allowed-tools: Bash
 ---
 
 Run the bundled `hook-chain-lens doctor` to diagnose the current hook chain.

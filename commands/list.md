@@ -1,6 +1,7 @@
 ---
 description: Show Claude Code hooks that will fire in the current cwd, grouped by event and annotated with source scope (user/project/local/plugin).
 argument-hint: "[--event EVENT] [--cwd DIR] [--json]"
+allowed-tools: Bash
 ---
 
 Run the bundled `hook-chain-lens` CLI to show the merged hook chain for the current environment.
