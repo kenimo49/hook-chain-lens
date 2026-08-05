@@ -32,6 +32,8 @@ plugin を 3-4 個入れ、自作 hook も足すと、以下が読めなくな�
 
 ## Install
 
+### A. スタンドアロン CLI として
+
 ```bash
 git clone https://github.com/kenimo49/hook-chain-lens.git
 ln -s "$(pwd)/hook-chain-lens/bin/hook-chain-lens" ~/.local/bin/hook-chain-lens
@@ -39,7 +41,26 @@ ln -s "$(pwd)/hook-chain-lens/bin/hook-chain-lens" ~/.local/bin/hook-chain-lens
 
 `~/.local/bin` に PATH が通っていれば以降 `hook-chain-lens` で呼べる。
 
-依存: `bash 4+`, `jq`, `coreutils`。Linux / macOS 対応。
+### B. Claude Code plugin として
+
+Claude Code セッション内で `/hook-chain-lens:list` `/hook-chain-lens:doctor` `/hook-chain-lens:events` を打てるようにしたい場合はローカル marketplace 経由でインストール:
+
+```bash
+git clone https://github.com/kenimo49/hook-chain-lens.git
+```
+
+Claude Code 内で:
+
+```
+/plugin marketplace add /absolute/path/to/hook-chain-lens
+/plugin install hook-chain-lens@hook-chain-lens-local
+```
+
+plugin は同梱の `bin/hook-chain-lens` を `${CLAUDE_PLUGIN_ROOT}/bin/hook-chain-lens` として呼ぶ。追加のシンボリックリンクや PATH 設定は不要。
+
+### 依存
+
+`bash 4+`, `jq`, `coreutils`。Linux / macOS 対応。
 
 ## 使い方
 
@@ -111,7 +132,7 @@ Matcher-less events (matcher field is ignored):
 - **書き込みしない**: 一切の settings.json 変更をしない、純粋な read-only
 - **hook を実行しない**: dry-run 実行ではなく静的解析。実行時挙動は再現しない
 - **ログ集計しない**: fail-open で消えた失敗の集計は v0.2 以降 (plugin ごとに log 出力先が違うため標準化不能)
-- **plugin をインストールしない**: hook-chain-lens 自体は plugin ではない、単なる CLI
+- **他 plugin の状態を変えない**: plugin 形式でも中身は同じ read-only CLI を slash command で包んだだけ。他 plugin を install / enable / 編集は一切しない
 
 ## Scope precedence の扱い
 

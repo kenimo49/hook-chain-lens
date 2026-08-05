@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
+  "name": "hook-chain-lens",
+  "version": "0.1.0",
+  "description": "Read-only inspector for Claude Code's merged hook chain across user/project/local/plugin scopes. Bundled bash CLI plus slash commands for list, doctor, and events.",
+  "author": {
+    "name": "ken imoto"
+  },
+  "license": "MIT",
+  "homepage": "https://kenimoto.dev/products/hook-chain-lens/",
+  "repository": "https://github.com/kenimo49/hook-chain-lens",
+  "keywords": [
+    "claude-code",
+    "hooks",
+    "diagnostics",
+    "inspector",
+    "read-only"
+  ],
+  "commands": "./commands/"
+}
