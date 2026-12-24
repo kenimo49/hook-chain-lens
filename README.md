@@ -8,6 +8,8 @@
 
 ![hook-chain-lens hero](./docs/assets/hero.png)
 
+**hook が実際にどの順で発火するかの見本と、マージの規則は紹介ページに: [kenimoto.dev/ja/products/hook-chain-lens/](https://kenimoto.dev/ja/products/hook-chain-lens/?utm_source=github&utm_medium=readme&utm_campaign=hook-chain-lens)**
+
 Claude Code の hook 群 (user / project / local / plugin) を全部読んで、**今この cwd で実際にどう発火するか**を出す読み取り専用の CLI。
 
 ## 何を解いているか
